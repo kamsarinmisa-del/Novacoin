@@ -1,97 +1,383 @@
-<!DOCTYPE html><html lang="ru"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>NovaCoin</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:sans-serif}
-body{background:radial-gradient(900px 500px at 50% -10%,#122a4a 0%,#050b14 65%);color:#eaf6ff;min-height:100vh;padding:14px;padding-bottom:96px;overflow-x:hidden}
-.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.b{background:linear-gradient(135deg,#0e2238,#0a1626);border:1px solid #1e3a5f;border-radius:14px;padding:8px 12px;font-weight:800;font-size:13px;box-shadow:0 0 16px rgba(79,227,255,.15)}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.t{background:linear-gradient(145deg,#0c1a2e,#081424);border:1px solid #1e3a5f;border-radius:18px;padding:14px;text-align:center;cursor:pointer;transition:transform .12s;box-shadow:0 4px 18px rgba(0,0,0,.35)}
-.t:active{transform:scale(.96)}
-.t h3{font-size:14px;margin-bottom:4px;font-weight:800}
-.t .e{font-size:28px;margin-bottom:4px}
-.t .s{font-size:12px;color:#8aa6c4}
-.n{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(6,16,30,.96);backdrop-filter:blur(10px);border-top:1px solid #1e3a5f;padding:8px}
-.n button{flex:1;background:none;border:none;color:#8aa6c4;font-size:11px;font-weight:700;padding:6px;border-radius:10px}
-.n button.on{color:#4fe3ff;background:rgba(79,227,255,.1)}
-.it{background:linear-gradient(145deg,#0c1a2e,#081424);border:1px solid #1e3a5f;border-radius:16px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
-.it .p{width:56px;height:56px;border-radius:12px;background:#173a5e;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
-.it h4{font-size:14px;font-weight:800}
-.it .r{font-size:12px;color:#2ee6a8}
-.it .o{font-size:11px;color:#8aa6c4}
-.it .pr{color:#ffd76a;font-weight:900;font-size:13px;margin-top:4px}
-.it button{margin-left:auto;padding:10px 12px;border:none;border-radius:10px;background:linear-gradient(135deg,#ffd76a,#ff9a00);color:#000;font-weight:800;font-size:12px;cursor:pointer}
-.gc{background:linear-gradient(160deg,#123456,#08182a);border:1px solid #1e3a5f;border-radius:18px;padding:14px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .12s}
-.gc:active{transform:scale(.97)}
-.gc .e{font-size:32px}
-.gc h4{font-size:15px;font-weight:800}
-.gc .f{font-size:11px;color:#8aa6c4}
-.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gr{display:grid;gap:5px;max-width:400px;margin:0 auto}
-.cl{aspect-ratio:1;background:linear-gradient(145deg,#1e1e2e,#14141f);border:1px solid #1e3a5f;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;transition:all .15s}
-.cl.ok{background:linear-gradient(135deg,#1d4a2d,#0f2f1c);border-color:#2ee6a8}
-.cl.bm{background:linear-gradient(135deg,#ff3b5c,#a00022);border-color:#ff4f6d}
-.dr{display:flex;gap:8px;margin-bottom:6px}
-.d{flex:1;padding:14px;border-radius:10px;background:linear-gradient(145deg,#1e1e2e,#14141f);border:1px solid #1e3a5f;text-align:center;font-weight:800;cursor:pointer}
-.d.ok{background:linear-gradient(135deg,#1d4a2d,#0f2f1c);border-color:#2ee6a8}
-.d.dd{background:linear-gradient(135deg,#ff3b5c,#a00022);border-color:#ff4f6d}
-.big{font-size:64px;text-align:center;margin:10px 0}
-.row{display:flex;gap:8px;margin:10px 0}
-.row input{flex:1;background:#0d1420;border:1px solid #1e3a5f;border-radius:10px;padding:10px;color:#fff;font-size:15px;outline:none}
-.btn{padding:10px 14px;border:none;border-radius:10px;background:linear-gradient(135deg,#ffd76a,#ff9a00);color:#000;font-weight:800;font-size:13px;cursor:pointer}
-.btn.r{background:linear-gradient(135deg,#ff4b6e,#b00024);color:#fff}
-.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#0e2238;border:1px solid #4fe3ff;color:#4fe3ff;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;z-index:99;box-shadow:0 0 20px rgba(79,227,255,.3);max-width:90%;text-align:center}
-</style></head><body>
+:root{
+  --bg:#050b14;
+  --bg2:#081426;
+  --card:#0c1a2e;
+  --card2:#10243d;
+  --border:#1e3a5f;
+  --cyan:#4fe3ff;
+  --cyan2:#1e90ff;
+  --gold:#ffd76a;
+  --green:#2ee6a8;
+  --red:#ff4f6d;
+  --txt:#eaf6ff;
+  --muted:#8aa6c4;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:'Rubik',sans-serif}
+body{
+  background:
+    radial-gradient(900px 500px at 50% -10%, #12315a 0%, transparent 60%),
+    radial-gradient(700px 500px at 100% 100%, #0a2b3a 0%, transparent 55%),
+    var(--bg);
+  color:var(--txt);min-height:100vh;padding:14px;padding-bottom:96px;overflow-x:hidden;
+}
+.hide{display:none!important}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .icon{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #9df3ff, #1e90ff 60%, #0a2440);box-shadow:0 0 18px rgba(79,227,255,.6);display:flex;align-items:center;justify-content:center;font-size:20px}
+.brand h1{font-size:19px;font-weight:900;letter-spacing:.5px;background:linear-gradient(90deg,#9df3ff,#4fe3ff,#ffd76a);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.balance{background:linear-gradient(135deg,#0e2238,#0a1626);border:1px solid var(--border);border-radius:14px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:0 0 16px rgba(79,227,255,.15);transition:all .2s}
+.balance.bump{transform:scale(1.08);box-shadow:0 0 26px rgba(79,227,255,.5)}
+.hero{text-align:center;margin:6px 0 16px}
+.hero .coin{width:150px;height:150px;margin:0 auto 12px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #e6fbff, #4fe3ff 35%, #1565c0 70%, #071a30);box-shadow:0 0 40px rgba(79,227,255,.55), inset 0 0 30px rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:64px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.online{font-size:13px;color:var(--muted)}
+.online b{color:var(--green)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{background:linear-gradient(145deg,var(--card),#081424);border:1px solid var(--border);border-radius:18px;padding:14px;position:relative;overflow:hidden}
+.tile h3{font-size:14px;font-weight:800;margin-bottom:6px}
+.tile .sub{font-size:12px;color:var(--muted)}
+.tile .big{font-size:20px;font-weight:900;color:var(--gold);margin-top:6px}
+.tile.click{cursor:pointer;transition:transform .12s}
+.tile.click:active{transform:scale(.96)}
+.tile.center{text-align:center}
+.tile .emoji{font-size:28px;margin-bottom:6px}
+.banner{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#0f2c49,#0a1a2e);border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:12px}
+.banner h3{font-size:16px;color:var(--gold)}
+.banner p{font-size:12px;color:var(--muted);margin-top:2px}
+.pill{background:#0a2238;border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;color:var(--cyan)}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:rgba(6,16,30,.96);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:8px 6px 12px;z-index:50}
+.bottom-nav button{background:none;border:none;color:var(--muted);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 10px;border-radius:12px}
+.bottom-nav button .ic{font-size:20px}
+.bottom-nav button.active{color:var(--cyan);background:rgba(79,227,255,.1)}
+.page{display:none;animation:fade .2s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.section-title{font-size:16px;font-weight:900;margin:14px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.shop-tabs{display:flex;gap:8px;margin-bottom:12px}
+.shop-tabs button{flex:1;padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-weight:700;font-size:13px}
+.shop-tabs button.active{background:linear-gradient(135deg,#14507a,#0c2a4a);color:var(--cyan);border-color:var(--cyan)}
+.shop-item{background:linear-gradient(145deg,var(--card),#081424);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:12px}
+.shop-item .top{display:flex;gap:12px;align-items:center}
+.shop-item .pic{width:64px;height:64px;border-radius:14px;background:radial-gradient(circle at 35% 30%,#173a5e,#0a1a2e);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:30px}
+.shop-item h4{font-size:15px;font-weight:800}
+.shop-item .inc{font-size:12px;color:var(--green);margin-top:2px}
+.shop-item .owned{font-size:11px;color:var(--muted);margin-top:2px}
+.shop-item .price-row{display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-size:13px}
+.shop-item .price{color:var(--gold);font-weight:900}
+.shop-item .btns{display:flex;gap:6px}
+.shop-item .btns button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0b1f34;color:var(--txt);font-weight:800;font-size:13px}
+.shop-item .btns button.buy{background:linear-gradient(135deg,var(--gold),#ff9a00);color:#000;border:none}
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game-card{background:linear-gradient(160deg,#123456,#08182a);border:1px solid var(--border);border-radius:18px;padding:14px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .12s;position:relative;overflow:hidden}
+.game-card:active{transform:scale(.97)}
+.game-card h4{font-size:15px;font-weight:800}
+.game-card .g-emoji{font-size:34px}
+.game-card .from{font-size:11px;color:var(--muted)}
+.game-card .arrow{position:absolute;right:12px;bottom:10px;color:var(--cyan)}
+.badge{position:absolute;top:10px;right:10px;background:var(--green);color:#002010;font-size:10px;font-weight:900;padding:3px 7px;border-radius:8px}
+.top-row{display:flex;align-items:center;gap:12px;background:linear-gradient(145deg,var(--card),#081424);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:10px}
+.top-row .rank{width:28px;height:28px;border-radius:50%;background:#123;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:var(--cyan)}
+.top-row .rank.gold{background:linear-gradient(135deg,#ffd76a,#ff9a00);color:#000}
+.top-row .rank.silver{background:linear-gradient(135deg,#dfe9f5,#9bb3c9);color:#000}
+.top-row .rank.bronze{background:linear-gradient(135deg,#e0a070,#a05a2c);color:#000}
+.top-row .ava{width:36px;height:36px;border-radius:50%;background:#173a5e;display:flex;align-items:center;justify-content:center;font-size:18px}
+.top-row .name{flex:1;font-weight:800;font-size:14px}
+.top-row .val{font-weight:900;color:var(--gold);font-size:14px}
+.profile-card{background:linear-gradient(160deg,#123456,#08182a);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:12px}
+.profile-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.profile-top .ava{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#4fe3ff,#1565c0);display:flex;align-items:center;justify-content:center;font-size:26px}
+.profile-top h3{font-size:17px;font-weight:900}
+.profile-top p{font-size:12px;color:var(--muted)}
+.balance-line{display:flex;justify-content:space-between;align-items:center;background:#0a1a2e;border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-weight:800}
+.balance-line span:last-child{color:var(--gold)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu-tile{background:linear-gradient(145deg,var(--card),#081424);border:1px solid var(--border);border-radius:16px;padding:14px;cursor:pointer}
+.menu-tile .ic{font-size:22px;margin-bottom:6px}
+.menu-tile h4{font-size:14px;font-weight:800}
+.menu-tile p{font-size:11px;color:var(--muted);margin-top:2px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0e2238;border:1px solid var(--cyan);color:var(--cyan);padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:100;box-shadow:0 0 20px rgba(79,227,255,.3)}
+</style>
+</head>
+<body>
 <div id="app"></div>
 <script>
-const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();
-const def={bal:20,cp:0.00001,mr:0,lm:Date.now(),own:{},tab:'gpu'};
-let s=JSON.parse(localStorage.getItem('nc10')||'null')||def;
-const sv=()=>localStorage.setItem('nc10',JSON.stringify(s));
-const fmt=n=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:8});
-function upd(){const n=Date.now();s.bal+=(n-s.lm)/1000*s.mr;s.lm=n;sv()}
-setInterval(()=>{if(pg==='game'&&pl)return;upd();const b=document.querySelector('.bal');if(b)b.textContent='💠 '+fmt(s.bal)+' NC'},1000);
-function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}
-function add(v){s.bal+=v;sv();const b=document.querySelector('.bal');if(b)b.textContent='💠 '+fmt(s.bal)+' NC'}
-const shop={gpu:[{id:'g1',n:'Майнер Старт',e:'🖥️',r:0.001,p:5,b:100},{id:'g2',n:'Майнер Pro',e:'💠',r:0.005,p:30,b:50},{id:'g3',n:'Майнер Ultra',e:'🚀',r:0.02,p:150,b:20}],click:[{id:'c1',n:'Клик I',e:'🖱️',a:0.00001,p:10,b:100},{id:'c2',n:'Клик II',e:'⚡',a:0.00005,p:60,b:50},{id:'c3',n:'Клик III',e:'💥',a:0.0002,p:300,b:20}]};
-const price=it=>it.p*Math.pow(1.18,s.own[it.id]||0);
-let pg='home',g=null,pl=false,bt=0,mm=[],op=0,ml=1,tl=0;
-function home(){return`<div class="h"><b>🦊 NOVA</b><span class="bal b">💠 ${fmt(s.bal)} NC</span></div>
-<div class="g2"><div class="t" onclick="doClick()"><div class="e">🖱️</div><h3>Клик</h3><div class="s">+${fmt(s.cp)} NC</div></div>
-<div class="t"><div class="e">⛏️</div><h3>Доход</h3><div class="s">${fmt(s.mr)} NC/с</div></div></div>
-<div style="font-size:16px;font-weight:800;margin:14px 0 10px">Игры</div>
-<div class="gg">${[['mines','Mines','💣'],['tower','Tower','🏰'],['roulette','Рулетка','🎡'],['coin','CoinFlip','🪙'],['dice','Dice','🎲']].map(x=>`<div class="gc" onclick="openG('${x[0]}')"><div class="e">${x[2]}</div><div><h4>${x[1]}</h4><div class="f">от 1 NC</div></div></div>`).join('')}</div>`}
-function doClick(){upd();add(s.cp);toast('+'+fmt(s.cp))}
-function openG(id){g=id;pg='game';pl=false;render()}
-function shopP(){const tab=s.tab||'gpu';const l=shop[tab].map(it=>{const o=s.own[it.id]||0;return`<div class="it"><div class="p">${it.e}</div><div><h4>${it.n}</h4>${it.r?`<div class="r">+${fmt(it.r)} NC/с</div>`:`<div class="r">+${fmt(it.a)} к клику</div>`}<div class="o">Куплено ${o}/${it.b}</div><div class="pr">${fmt(price(it))} NC</div></div><button onclick="buy('${it.id}','${tab}')">Купить</button></div>`}).join('');
-return`<div class="h"><b>Магазин</b><span class="bal b">💠 ${fmt(s.bal)} NC</span></div>
-<div class="row"><button class="btn" onclick="s.tab='gpu';render()">Майнеры</button><button class="btn" onclick="s.tab='click';render()">Клик</button></div>${l}`}
-function buy(id,tab){const it=shop[tab].find(x=>x.id===id);const o=s.own[id]||0;if(o>=it.b){toast('Макс');return}const pr=price(it);if(s.bal<pr){toast('Мало NC');return}s.bal-=pr;s.own[id]=o+1;if(it.r)s.mr+=it.r;else s.cp+=it.a;sv();render();toast('Куплено')}
-function gameS(){const t={mines:'Mines',tower:'Tower',roulette:'Рулетка',coin:'CoinFlip',dice:'Dice'}[g];return`<div class="h"><button class="btn" onclick="pg='home';render()">‹ Назад</button><span class="bal b">💠 ${fmt(s.bal)} NC</span></div><h3>${t}</h3>
-<div class="row"><input id="bi" type="number" value="1" min="1"><button class="btn" id="st">Играть</button><button class="btn r" id="cs" style="display:none">Забрать</button></div>
-<div id="res" style="text-align:center;font-weight:800;color:#ffd76a;min-height:24px">Ставка</div><div id="ga"></div>`}
-function render(){const a=document.getElementById('app');let h='';if(pg==='home')h=home();else if(pg==='shop')h=shopP();else if(pg==='game')h=gameS();
-if(pg==='game'){a.innerHTML=h;bindG();return}
-a.innerHTML=h+`<div class="n"><button class="${pg==='home'?'on':''}" onclick="pg='home';render()">🏠 Главная</button><button class="${pg==='shop'?'on':''}" onclick="pg='shop';render()">🛒 Магазин</button></div>`}
-function bindG(){const st=document.getElementById('st'),cs=document.getElementById('cs'),bi=document.getElementById('bi'),r=document.getElementById('res'),ga=document.getElementById('ga');
-st.onclick=()=>{if(pl)return;const b=parseFloat(bi.value);if(isNaN(b)||b<1){r.textContent='Мин 1 NC';return}if(b>s.bal){r.textContent='Мало NC';return}upd();s.bal-=b;sv();bt=b;pl=true;st.style.display='none';cs.style.display='inline-block';
-if(g==='mines')mines(r,ga);if(g==='tower')tower(r,ga);if(g==='coin')coin(r,ga);if(g==='dice')dice(r,ga);if(g==='roulette')roulette(r,ga)};
-cs.onclick=()=>{if(!pl)return;if(g==='mines'||g==='tower'){const w=Math.floor(bt*ml);add(w);r.textContent='💰 +'+w;finish()}}}
-function finish(){pl=false;ml=1;document.getElementById('st').style.display='inline-block';document.getElementById('cs').style.display='none'}
-function mines(r,ga){mm=Array(25).fill(0);let p=0;while(p<5){const i=Math.floor(Math.random()*25);if(!mm[i]){mm[i]=1;p++}}op=0;ml=1;r.textContent='Открывай!';ga.innerHTML='<div class="gr" id="cg" style="grid-template-columns:repeat(5,1fr)"></div>';const cg=document.getElementById('cg');
-for(let i=0;i<25;i++){const c=document.createElement('div');c.className='cl';c.onclick=()=>{if(!pl||c.classList.contains('ok')||c.classList.contains('bm'))return;if(mm[i]){c.classList.add('bm');c.textContent='💣';r.textContent='💥 Бум!';finish()}else{c.classList.add('ok');c.textContent='💎';op++;ml=+(1+op*.2).toFixed(2);r.textContent='💎 '+op+' x'+ml}};cg.appendChild(c)}}
-function tower(r,ga){tl=0;ml=1;r.textContent='Дверь';ga.innerHTML='<div id="tw"></div>';const tw=document.getElementById('tw');
-for(let f=5;f>=0;f--){const row=document.createElement('div');row.className='dr';for(let d=0;d<2;d++){const dr=document.createElement('div');dr.className='d';dr.textContent='🚪';dr.onclick=()=>{if(!pl||tl!==f)return;if(Math.random()>.4){dr.classList.add('ok');dr.textContent='✅';tl++;ml=+(1+tl*.5).toFixed(2);r.textContent='🏰 '+tl+' x'+ml;if(tl===6){const w=Math.floor(bt*ml);add(w);r.textContent='🏆 +'+w;finish()}}else{dr.classList.add('dd');dr.textContent='💀';r.textContent='💀 Проиграл';finish()}};row.appendChild(dr)}tw.appendChild(row)}}
-function coin(r,ga){r.textContent='Орёл/Решка';ga.innerHTML='<div class="big">🪙</div><div class="row"><button class="btn" id="h">Орёл</button><button class="btn" id="t">Решка</button></div>';
-const f=side=>{if(!pl)return;const res=Math.random()>.5?'Орёл':'Решка';ga.querySelector('.big').textContent=res==='Орёл'?'🦅':'👑';if(res===side){const w=bt*2;add(w);r.textContent='🎉 +'+w}else r.textContent='😢 Проигрыш';finish()};
-document.getElementById('h').onclick=()=>f('Орёл');document.getElementById('t').onclick=()=>f('Решка')}
-function dice(r,ga){r.textContent='<7 или >7?';ga.innerHTML='<div class="big">🎲</div><div class="row"><button class="btn" id="l">Меньше 7</button><button class="btn" id="m">Больше 7</button></div>';
-const f=less=>{if(!pl)return;const d1=Math.floor(Math.random()*6)+1,d2=Math.floor(Math.random()*6)+1,sum=d1+d2;const fc=['⚀','⚁','⚂','⚃','⚄','⚅'];ga.querySelector('.big').textContent=fc[d1-1]+' '+fc[d2-1];const win=less?sum<7:sum>7;if(win){const w=bt*2;add(w);r.textContent='🎉 '+sum+' +'+w}else r.textContent='😢 '+sum;finish()};
-document.getElementById('l').onclick=()=>f(true);document.getElementById('m').onclick=()=>f(false)}
-function roulette(r,ga){r.textContent='Цвет';ga.innerHTML='<div class="big">🎡</div><div class="row"><button class="btn" id="r">🔴</button><button class="btn" id="b">⚫</button><button class="btn" id="g">🟢</button></div>';
-const f=c=>{if(!pl)return;const x=Math.random();const ld=x<.47?'r':x<.94?'b':'g';const em={r:'🔴',b:'⚫',g:'🟢'};ga.querySelector('.big').textContent=em[ld];if(ld===c){const m=c==='g'?14:2;const w=bt*m;add(w);r.textContent='🎉 +'+w}else r.textContent='😢';finish()};
-document.getElementById('r').onclick=()=>f('r');document.getElementById('b').onclick=()=>f('b');document.getElementById('g').onclick=()=>f('g')}
+const tg = window.Telegram?.WebApp;
+tg?.ready(); tg?.expand(); tg?.setHeaderColor('#050b14');
+
+const defaultState = {
+  bal: 3.68,
+  clicks: 0,
+  clickPower: 0.00000413,
+  mineRate: 0.00024079,
+  lastMine: Date.now(),
+  owned: { gpu1: 0, gpu2: 0, cpu1: 0, mouse1: 0 },
+  top: [
+    { name: 'VoidRider', val: 2277428, ava: '🦊' },
+    { name: 'Nebula', val: 532215, ava: '🐺' },
+    { name: 'FrostByte', val: 292723, ava: '❄️' },
+    { name: 'Krypton', val: 276992, ava: '⚡' },
+    { name: 'Astra', val: 266763, ava: '🌟' },
+    { name: 'Nova', val: 202712, ava: '💎' },
+    { name: 'You', val: 200000, ava: '🚀' }
+  ]
+};
+
+let state = JSON.parse(localStorage.getItem('nova_state') || 'null') || defaultState;
+const save = () => localStorage.setItem('nova_state', JSON.stringify(state));
+
+const items = [
+  { id:'gpu1', name:'Интегрированная видеокарта', emoji:'🖥️', rate:0.0000036, price:85.9, owned:102 },
+  { id:'gpu2', name:'Видеокарта-затычка', emoji:'🎛️', rate:0.0000288, price:31.88, owned:101 },
+  { id:'gpu3', name:'Видеокарта Pro', emoji:'💠', rate:0.0001152, price:12.64, owned:40 },
+  { id:'gpu4', name:'Видеокарта Ultra', emoji:'🚀', rate:0.0002304, price:3.14, owned:30 }
+];
+
+function fmt(n){ return n.toLocaleString('ru-RU', {maximumFractionDigits:8}); }
+
+function updateMining(){
+  const now = Date.now();
+  const diff = (now - state.lastMine) / 1000;
+  state.bal += diff * state.mineRate;
+  state.lastMine = now;
+  save();
+}
+
+setInterval(() => {
+  updateMining();
+  const b = document.querySelector('.balance');
+  if (b) b.textContent = `💠 ${fmt(state.bal)} NC`;
+}, 1000);
+
+function toast(text){
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = text;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1800);
+}
+
+function renderHome(){
+  return `
+  <div class="header">
+    <div class="brand"><div class="icon">🦊</div><h1>NOVA COIN</h1></div>
+    <div class="balance">💠 ${fmt(state.bal)} NC</div>
+  </div>
+  <div class="hero">
+    <div class="coin">🦊</div>
+    <div class="online">• Онлайн: <b>1</b></div>
+  </div>
+  <div class="banner">
+    <div>
+      <h3>Зимняя ёлка</h3>
+      <p>Снежинки сегодня 0/10</p>
+    </div>
+    <div class="pill">12 ❄️</div>
+  </div>
+  <div class="grid2">
+    <div class="tile click" id="clickTile">
+      <h3>За клик</h3>
+      <div class="sub">+${fmt(state.clickPower)} NC</div>
+    </div>
+    <div class="tile">
+      <h3>Майнинг</h3>
+      <div class="sub">${fmt(state.mineRate)} NC/с</div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="tile click center" id="wheelTile"><div class="emoji">🎡</div><h3>Колесо</h3><div class="sub">Крути и получай NC</div></div>
+    <div class="tile click center" id="boostTile"><div class="emoji">⚡</div><h3>Усиление ×2</h3><div class="sub">Бонус на клик</div></div>
+  </div>
+  <div class="grid2">
+    <div class="tile click center" id="factoryTile"><div class="emoji">🏭</div><h3>Фабрика</h3><div class="sub">Доход в офлайне</div></div>
+    <div class="tile click center" id="labTile"><div class="emoji">🔬</div><h3>Лаборатория</h3><div class="sub">Модули для оборудования</div></div>
+  </div>
+  <div class="grid2">
+    <div class="tile click center" id="donateTile"><div class="emoji">🏪</div><h3>Донат</h3><div class="sub">Кейсы и бонусы</div></div>
+    <div class="tile click center" id="petTile"><div class="emoji">🦊</div><h3>Ваш спутник</h3><div class="sub">Экипируйте питомца</div></div>
+  </div>`;
+}
+
+function renderShop(){
+  return `
+  <div class="header">
+    <div class="brand"><h1>Магазин</h1></div>
+    <div class="balance">💠 ${fmt(state.bal)} NC</div>
+  </div>
+  <div class="shop-tabs">
+    <button class="active">🎮 Видеокарты</button>
+    <button>🧠 Процессоры</button>
+    <button>🖱️ Мышки</button>
+  </div>
+  ${items.map(it => `
+    <div class="shop-item">
+      <div class="top">
+        <div class="pic">${it.emoji}</div>
+        <div>
+          <h4>${it.name}</h4>
+          <div class="inc">+${fmt(it.rate)} NC/ч</div>
+          <div class="owned">Куплено ${state.owned[it.id] || 0} · Всего ${it.owned}</div>
+        </div>
+      </div>
+      <div class="price-row">
+        <span>За 1 шт.</span><span class="price">${fmt(it.price)} NC</span>
+      </div>
+      <div class="btns">
+        <button class="buy" data-buy="${it.id}">Купить 1</button>
+        <button>×5</button><button>×10</button><button>Макс</button>
+      </div>
+    </div>
+  `).join('')}`;
+}
+
+function renderGames(){
+  const games = [
+    { name:'Mines', emoji:'💣', from:'от 1 NC', badge:'' },
+    { name:'Tower', emoji:'🏰', from:'от 1 NC', badge:'NEW' },
+    { name:'Рулетка', emoji:'🎡', from:'от 1 NC', badge:'NEW' },
+    { name:'Лотерея', emoji:'🎱', from:'от 1 NC', badge:'' },
+    { name:'Командная лотерея', emoji:'🛡️', from:'от 1 NC', badge:'' },
+    { name:'CoinFlip', emoji:'🪙', from:'от 1 NC', badge:'' },
+    { name:'Dice', emoji:'🎲', from:'от 1 NC', badge:'' }
+  ];
+  return `
+  <div class="header">
+    <div class="brand"><h1>Игры</h1></div>
+    <div class="balance">💠 ${fmt(state.bal)} NC</div>
+  </div>
+  <div class="banner"><div><h3>Выберите свою игру</h3><p>Игры и слоты</p></div><div style="font-size:32px">🎰</div></div>
+  <div class="games-grid">
+    ${games.map((g, i) => `
+      <div class="game-card" data-game="${i}">
+        ${g.badge ? `<div class="badge">${g.badge}</div>` : ''}
+        <div class="g-emoji">${g.emoji}</div>
+        <div>
+          <h4>${g.name}</h4>
+          <div class="from">${g.from}</div>
+        </div>
+        <div class="arrow">›</div>
+      </div>`).join('')}
+  </div>`;
+}
+
+function renderTop(){
+  return `
+  <div class="header">
+    <div class="brand"><h1>Топ</h1></div>
+    <div class="balance">💠 ${fmt(state.bal)} NC</div>
+  </div>
+  <div class="section-title">Топ по коинам</div>
+  ${state.top.map((u, i) => `
+    <div class="top-row">
+      <div class="rank ${i===0?'gold':i===1?'silver':i===2?'bronze':''}">${i+1}</div>
+      <div class="ava">${u.ava}</div>
+      <div class="name">${u.name}</div>
+      <div class="val">${u.val.toLocaleString('ru-RU')}</div>
+    </div>`).join('')}`;
+}
+
+function renderProfile(){
+  return `
+  <div class="header">
+    <div class="brand"><h1>Профиль</h1></div>
+    <div class="balance">💠 ${fmt(state.bal)} NC</div>
+  </div>
+  <div class="profile-card">
+    <div class="profile-top">
+      <div class="ava">🦊</div>
+      <div>
+        <h3>Nova Player</h3>
+        <p>@novafox</p>
+      </div>
+    </div>
+    <div class="balance-line"><span>Баланс</span><span>${fmt(state.bal)} NC</span></div>
+  </div>
+  <div class="grid2">
+    <div class="tile center"><div class="emoji">🐾</div><h3>Питомец не выбран</h3></div>
+    <div class="tile center"><div class="emoji">🃏</div><h3>Карточка не выбрана</h3></div>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-tile"><div class="ic">📊</div><h4>Моя статистика</h4><p>Доход и скорость</p></div>
+    <div class="menu-tile"><div class="ic">👥</div><h4>Реферальная программа</h4><p>Друзья и награды</p></div>
+    <div class="menu-tile"><div class="ic">👛</div><h4>Кошелёк NC</h4><p>Баланс и операции</p></div>
+    <div class="menu-tile"><div class="ic">✈️</div><h4>Перевести</h4><p>Отправить NC игроку</p></div>
+    <div class="menu-tile"><div class="ic">⚡</div><h4>Бустеры и кейсы</h4><p>Ваша коллекция</p></div>
+    <div class="menu-tile"><div class="ic">🎡</div><h4>Рулетка</h4><p>Колесо наград</p></div>
+  </div>`;
+}
+
+let currentPage = 'home';
+function render(){
+  const app = document.getElementById('app');
+  let html = '';
+  if(currentPage === 'home') html = renderHome();
+  if(currentPage === 'shop') html = renderShop();
+  if(currentPage === 'games') html = renderGames();
+  if(currentPage === 'top') html = renderTop();
+  if(currentPage === 'profile') html = renderProfile();
+
+  app.innerHTML = `<div class="page active">${html}</div>
+  <div class="bottom-nav">
+    <button data-page="home" class="${currentPage==='home'?'active':''}"><span class="ic">🏠</span>Главная</button>
+    <button data-page="shop" class="${currentPage==='shop'?'active':''}"><span class="ic">🛒</span>Магазин</button>
+    <button data-page="games" class="${currentPage==='games'?'active':''}"><span class="ic">🎮</span>Игры</button>
+    <button data-page="top" class="${currentPage==='top'?'active':''}"><span class="ic">🏆</span>Топ</button>
+    <button data-page="profile" class="${currentPage==='profile'?'active':''}"><span class="ic">👤</span>Профиль</button>
+  </div>`;
+
+  bindEvents();
+}
+
+function bindEvents(){
+  document.querySelectorAll('.bottom-nav button').forEach(b => {
+    b.onclick = () => {
+      currentPage = b.dataset.page;
+      render();
+    };
+  });
+
+  const clickTile = document.getElementById('clickTile');
+  if(clickTile){
+    clickTile.onclick = () => {
+      updateMining();
+      state.bal += state.clickPower;
+      save();
+      const b = document.querySelector('.balance');
+      if(b) b.textContent = `💠 ${fmt(state.bal)} NC`;
+      toast(`+${fmt(state.clickPower)} NC`);
+    };
+  }
+
+  document.querySelectorAll('[data-buy]').forEach(btn => {
+    btn.onclick = () => {
+      const it = items.find(x => x.id === btn.dataset.buy);
+      if(state.bal < it.price){ toast('Недостаточно NC'); return; }
+      state.bal -= it.price;
+      state.owned[it.id] = (state.owned[it.id] || 0) + 1;
+      state.mineRate += it.rate / 3600;
+      save();
+      render();
+      toast(`Куплено: ${it.name}`);
+    };
+  });
+
+  document.querySelectorAll('.game-card').forEach(c => {
+    c.onclick = () => {
+      const gameNames = ['Mines','Tower','Рулетка','Лотерея','Командная лотерея','CoinFlip','Dice'];
+      toast(`Игра «${gameNames[c.dataset.game]}» скоро будет доступна`);
+    };
+  });
+}
+
 render();
-</script></body></html>
+</script>
+</body>
+</html>
